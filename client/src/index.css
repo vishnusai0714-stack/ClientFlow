@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  /* ClientFlow — Vibrant Workspace design tokens (CLIENTFLOW_DESIGN.md v1.0).
+     Brand and foundation tokens are remapped onto the app's existing token
+     names so every screen picks up the design system from one place. */
+  --color-canvas: #f7f8fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f2f8;
+  --color-ink: #323338;
+  --color-ink-soft: #626477;
+  --color-muted: #85879a;
+  --color-line: #e5e6ef;
+  --color-line-strong: #d2d4e2;
+
+  --color-sidebar: #292a36;
+  --color-sidebar-raised: #343645;
+  --color-sidebar-line: #3b3d4d;
+  --color-sidebar-text: #f7f7fb;
+  --color-sidebar-muted: #b8b9c8;
+
+  --color-brand: #6161ff;
+  --color-brand-dark: #4f4fe0;
+  --color-brand-soft: #eeeeff;
+
+  --color-secondary: #a25ddc;
+  --color-coral: #ff784b;
+  --color-pink: #ff5ac4;
+  --color-yellow: #ffcb00;
+  --color-green: #00a968;
+
+  --color-danger: #b42335;
+  --color-danger-dark: #93192a;
+  --color-danger-soft: #fdecef;
+  --color-success: #087a4b;
+  --color-success-soft: #e5f7ef;
+  --color-warning: #805b00;
+  --color-warning-soft: #fff5d6;
+  --color-info: #1769aa;
+  --color-info-soft: #eaf4ff;
+
+  /* Shape, elevation and type scale from the design system. */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.875rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.125rem;
+  --shadow-sm: 0 3px 14px rgba(50, 51, 56, 0.06);
+  --shadow-subtle: 0 3px 14px rgba(50, 51, 56, 0.06);
+  --shadow-lg: 0 12px 32px rgba(50, 51, 56, 0.12);
+
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-canvas text-ink font-sans text-[15px] leading-relaxed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply text-ink font-semibold;
+  }
+
+  th {
+    font-weight: 600;
+  }
+
+  h1 {
+    letter-spacing: -0.025em;
+  }
+
+  h2,
+  h3 {
+    letter-spacing: -0.015em;
+  }
+
+  ::selection {
+    background: #d8d8ff;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  .input-base {
+    @apply w-full rounded-md border border-line-strong bg-surface px-3 py-2 text-[15px] text-ink transition-colors placeholder:text-muted/80 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25 disabled:cursor-not-allowed disabled:bg-surface-muted disabled:text-muted;
+  }
+}
